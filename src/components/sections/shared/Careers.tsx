@@ -19,18 +19,18 @@ export function Careers() {
           <div className="careers_content">
             <div className="careers_title-wrap">
               <h2 data-fade-action="heading" className="careers_title">
-                Build <br />
-                what’s next with us
+                Stop <br />
+                playing catch-up.
               </h2>
             </div>
             <p className="careers_text">
-              Wherever you sit at Vantra, there is room to shape real work and leave a lasting mark.
+              Get a free AI audit of your website and marketing. We&apos;ll show you what we&apos;d fix first, in plain English.
             </p>
             <div className="buttons_row">
               <Button href="/contact-us" variant="base">
-                Start a project
+                Get your free AI audit
               </Button>
-              <Button href="/about-us">Meet the studio</Button>
+              <Button href="/about-us">About Neno</Button>
             </div>
           </div>
         </div>

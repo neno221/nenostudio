@@ -23,13 +23,13 @@ export function Hero() {
             <div className="hero_layout">
               <div>
                 <Heading as="h1" size="h0" light>
-                  <Lines lines={["Make. ", "Every Idea. ", "Matter."]} />
+                  <Lines lines={["Marketing. ", "Rebuilt for ", "the AI era."]} />
                 </Heading>
               </div>
               <NavLink data-hover-animation="image-scale-trigger" href="/contact-us" className="hero_status-card u-inline-block">
                 <div className="hero_status-body">
-                  <Label variant="small">Studio status</Label>
-                  <div className="hero_status-value">Open for Q1 2027 projects.</div>
+                  <Label variant="small">Free AI audit</Label>
+                  <div className="hero_status-value">See what we&apos;d fix. Book yours.</div>
                 </div>
                 <div className="hero_thumb">
                   <img

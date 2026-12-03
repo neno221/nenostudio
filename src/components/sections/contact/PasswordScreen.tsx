@@ -26,8 +26,8 @@ export function PasswordScreen({ failed }: { failed: boolean }) {
         </div>
         <div className="error_description">
           <p className="error_text">
-            This page is private. It needs an invite, a login, or a link that has not expired yet. Ask us for access, or
-            head back to the public work.
+            This page is private, so you&apos;ll need a password from us to get in. Ask us for access, or head back to
+            the public site.
           </p>
         </div>
       </div>

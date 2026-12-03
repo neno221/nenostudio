@@ -19,7 +19,7 @@ export function Statement() {
         <div className="container-max">
           <div className="statement_wrap">
             <p className="statement_text">
-              <Lines lines={["Vantra builds brand systems, digital", "products, and campaigns. All of it", "made to hold together."]} />
+              <Lines lines={["Neno builds your website, runs your", "marketing and puts AI to work in", "your business. All under one roof."]} />
             </p>
             <div className="statement_marquee">
               <div className="statement_track">

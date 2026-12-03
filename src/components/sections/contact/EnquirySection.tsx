@@ -19,7 +19,7 @@ export function EnquirySection() {
               />
               <div className="enquiry_col">
                 <div className="heading-container">
-                  <Heading size="h2">Let&apos;s build something.</Heading>
+                  <Heading size="h2">Start with a free audit.</Heading>
                 </div>
                 <EnquiryForm />
               </div>

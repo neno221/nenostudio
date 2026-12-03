@@ -1,11 +1,11 @@
 import type { JournalCategory, JournalCategorySlug } from "./types";
 
-/** In filter-bar order. */
+/** In filter-bar order. The slugs are the template's; the labels are Neno's journal topics. */
 export const journalCategories: JournalCategory[] = [
-  { slug: "brand-systems", label: "Brand systems", heading: ["Notes on what holds."] },
-  { slug: "practice", label: "Practice", heading: ["Notes on how we work."] },
-  { slug: "interface", label: "Interface", heading: ["Notes from the browser."] },
-  { slug: "studio", label: "Studio", heading: ["Notes from inside."] },
+  { slug: "brand-systems", label: "AI for business", heading: ["Notes on AI that earns its keep."] },
+  { slug: "practice", label: "Marketing", heading: ["Notes on getting found."] },
+  { slug: "interface", label: "Web", heading: ["Notes on websites that sell."] },
+  { slug: "studio", label: "Studio", heading: ["Notes on how we work."] },
 ];
 
 export function getJournalCategory(slug: string): JournalCategory | undefined {

@@ -5,12 +5,12 @@ import type { LinkItem, NavLinkRow, NavSection } from "./types";
 type MenuEntry = { type: "link"; row: NavLinkRow } | { type: "section"; section: NavSection };
 
 export const menu: MenuEntry[] = [
-  { type: "link", row: { label: "Home", meta: "One team", href: "/" } },
+  { type: "link", row: { label: "Home", meta: "AI-era agency", href: "/" } },
   {
     type: "section",
     section: {
       label: "About",
-      meta: "Since 2017",
+      meta: "Who we are",
       links: [
         { label: "The Studio", href: "/about-us" },
         { label: "Our philosophy", href: "/about-us#philosophy" },
@@ -25,7 +25,7 @@ export const menu: MenuEntry[] = [
   {
     type: "section",
     section: {
-      label: "Works",
+      label: "Work",
       meta: "Selected projects",
       links: [
         { label: "All Work", href: "/work" },
@@ -33,16 +33,16 @@ export const menu: MenuEntry[] = [
       ],
     },
   },
-  { type: "link", row: { label: "Journal", meta: "Notes from the studio", href: "/journal" } },
-  { type: "link", row: { label: "Contact", meta: "Amsterdam — Lisbon", href: "/contact-us" } },
+  { type: "link", row: { label: "Journal", meta: "Notes from the AI era", href: "/journal" } },
+  { type: "link", row: { label: "Contact", meta: "Cyprus", href: "/contact-us" } },
 ];
 
-export const menuCta: LinkItem = { label: "Start a project", href: "/contact-us" };
+export const menuCta: LinkItem = { label: "Free AI audit", href: "/contact-us" };
 
 export const footerNav: LinkItem[] = [
   { label: "home", href: "/" },
   { label: "about", href: "/about-us" },
-  { label: "works", href: "/work" },
+  { label: "work", href: "/work" },
   { label: "Journal", href: "/journal" },
   { label: "contact", href: "/contact-us" },
 ];
@@ -56,25 +56,25 @@ export const footerLinks: LinkItem[] = [
 ];
 
 export const footerDescription =
-  "Vantra is an independent studio working across brand, product, and content. We partner with founders and in-house teams on positioning, identity systems, and the digital products that carry them.";
+  "Neno is a digital marketing agency built for the AI era. We build websites, run your marketing and put AI to work inside your business, all from one team in Cyprus.";
 
-export const footerLocation = "Amsterdam — Lisbon";
+export const footerLocation = "Cyprus";
 
-const DEFAULT_NAV_TITLE = "One team, no handoffs";
+const DEFAULT_NAV_TITLE = "Built for the AI era";
 /** The line for the not-found page (unknown URLs and `/404`), which passes it to the header (see `navTitleFor`). */
-export const NOT_FOUND_NAV_TITLE = "Lost your way?";
+export const NOT_FOUND_NAV_TITLE = "Took a wrong turn?";
 
 const navTitles: Record<string, string> = {
-  "/about-us": "Who is behind this?",
-  "/work": "Selected work, 2017–2026",
-  "/journal": "Notes from the studio",
-  "/contact-us": "What are you building?",
+  "/about-us": "Who's behind this?",
+  "/work": "Work that earns its keep",
+  "/journal": "Notes from the AI era",
+  "/contact-us": "What needs fixing?",
 };
 
 const navTitlesBySection: Record<string, string> = {
-  work: "Measured a year on",
-  journal: "Still reading?",
-  categories: "Work by discipline",
+  work: "How it went",
+  journal: "Still reading? Good.",
+  categories: "Work by service",
 };
 
 /**

@@ -16,7 +16,7 @@ export function Header({ title }: { title?: string }) {
       <div data-scrim-action="" className="header-bg hide" />
       <div className="nav_shell">
         <div className="nav_bar">
-          <NavLink href="/" aria-label="Vantra home" className="nav_logo-link u-inline-block">
+          <NavLink href="/" aria-label="Neno home" className="nav_logo-link u-inline-block">
             <img src="/assets/images/image-6e15e8d9.svg" loading="lazy" alt="" className="logo_image" />
           </NavLink>
           <div className="nav_page-title">{title ?? navTitleFor(pathname)}</div>

@@ -2,7 +2,7 @@ import { Heading } from "@/components/ui/Heading";
 import { Lines } from "@/components/ui/Lines";
 import { faq } from "@/data/faq";
 
-/** "Before you brief us": question and answer rows. */
+/** "Before you book a call": question and answer rows. */
 export function Faq() {
   return (
     <section id="faq" data-screen-label="FAQ" className="section_faq">
@@ -12,7 +12,7 @@ export function Faq() {
             <div id="node-c1a4c094-e8c5-19de-38f6-b5f5460b4c6d-4b18a35c" className="faq_head">
               <div className="heading-container">
                 <Heading size="h2">
-                  <Lines lines={["Before", "you brief us."]} />
+                  <Lines lines={["Before", "you book a call."]} />
                 </Heading>
               </div>
             </div>

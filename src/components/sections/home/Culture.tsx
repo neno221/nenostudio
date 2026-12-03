@@ -17,7 +17,7 @@ export function Culture() {
             <SectionHeader center wrap={false}>
               <Label>The studio reel</Label>
               <Heading size="h1" center>
-                <Lines lines={["Nine years", "of shipped work."]} />
+                <Lines lines={["Made fast.", "Made to stand out."]} />
               </Heading>
             </SectionHeader>
             <BackgroundVideo

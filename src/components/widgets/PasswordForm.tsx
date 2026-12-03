@@ -31,8 +31,7 @@ export function PasswordForm({ failed }: { failed: boolean }) {
         id="pass"
       />
       <button className="button light-3">
-        {/* "Unlcok" (sic): the label's spelling in the design this site reproduces, kept as is. */}
-        <div className="button_text light-4">Unlcok</div>
+        <div className="button_text light-4">Unlock</div>
         <div className="button_chip light-5">
           <div className="button_icon light-6 u-embed">
             <ArrowUpRightIcon />

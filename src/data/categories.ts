@@ -1,13 +1,16 @@
 import type { Category, CategorySlug } from "./types";
 
-/** In filter-bar order. */
+/**
+ * In filter-bar order. The slugs are the template's; the labels are Neno's services (Development, Marketing and AI services,
+ * with Creative split into Branding, Video & motion and Design & print so no label repeats).
+ */
 export const categories: Category[] = [
-  { slug: "brand-identity", label: "Brand identity", heading: ["Work that holds its shape."] },
-  { slug: "digital-product", label: "Digital product", heading: ["Work that people use every day."] },
-  { slug: "content-motion", label: "Content & motion", heading: ["Work that moves before it speaks."] },
-  { slug: "design-systems", label: "Design systems", heading: ["Work that ships without us."] },
-  { slug: "packaging", label: "Packaging", heading: ["Work that reaches the shelf."] },
-  { slug: "film-campaign", label: "Film & campaign", heading: ["Work that runs at full length."] },
+  { slug: "brand-identity", label: "Branding", heading: ["Work that gets recognised."] },
+  { slug: "digital-product", label: "Development", heading: ["Work that loads fast and sells."] },
+  { slug: "content-motion", label: "Video & motion", heading: ["Work that stops the scroll."] },
+  { slug: "design-systems", label: "AI services", heading: ["Work that answers back."] },
+  { slug: "packaging", label: "Design & print", heading: ["Work that looks the part."] },
+  { slug: "film-campaign", label: "Marketing", heading: ["Work that gets you found."] },
 ];
 
 export function getCategory(slug: string): Category | undefined {

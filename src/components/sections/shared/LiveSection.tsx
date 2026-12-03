@@ -4,16 +4,16 @@ import { LiveRow } from "@/components/ui/LiveRow";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { liveProjects } from "@/data/live";
 
-/** "In the studio right now": projects currently in progress. */
+/** "What we're building now": projects currently in progress. */
 export function LiveSection() {
   return (
     <section id="live" data-screen-label="In the studio" className="section_live">
       <div className="padding-global padding-section">
         <div className="container-max">
           <div className="section_content">
-            <SectionHeader meta={["Live now — 03 / 05", "Updated this week"]}>
+            <SectionHeader meta={["Lorem ipsum — 00 / 00", "Dolor sit amet"]}>
               <Heading size="h2">
-                <Lines lines={["In the studio", "right now."]} />
+                <Lines lines={["What we're", "building now."]} />
               </Heading>
             </SectionHeader>
             <div className="live_list">

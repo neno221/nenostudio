@@ -14,7 +14,7 @@ export default function WorkPage() {
     <>
       <InitialHidden route="/work" />
       <main className="main-wrapper">
-        <ContactHeader screenLabel="Contact header" label="Selected work" heading={["Work that", "still holds up."]} />
+        <ContactHeader screenLabel="Contact header" label="Selected work" heading={["Work that", "earns its keep."]} />
         <WorkSection
           items={work}
           cellId="node-_89c78751-9a84-31e7-bf4c-27217a9f8bfb-ef3e036e"

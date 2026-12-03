@@ -14,7 +14,7 @@ export function Services() {
       <div className="padding-global padding-section">
         <div className="container-max">
           <div className="section_content">
-            <SectionHeader meta={[bracket("Five practices"), "One senior team"]}>
+            <SectionHeader meta={[bracket("Four practices"), "One team"]}>
               <Heading size="h2">
                 <Lines lines={["What we", "actually do."]} />
               </Heading>

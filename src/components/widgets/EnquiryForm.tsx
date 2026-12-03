@@ -106,7 +106,7 @@ export function EnquiryForm() {
         {enquiryFields.map((field) => (
           <Field key={field.id} field={field} />
         ))}
-        <SubmitButton>{"Let's talk"}</SubmitButton>
+        <SubmitButton>Get your free AI audit</SubmitButton>
       </form>
       <Note ref={doneRef} className="form-done" label="Email Form success" shown={outcome === "done"}>
         {enquiryMessages.done}
