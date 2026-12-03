@@ -43,12 +43,12 @@ export const aboutHero = {
     ],
   },
   label: bracket("The studio", 6),
-  heading: ["Built to hold", "together."],
+  heading: ["Built for", "what's next."],
 } as const;
 
 export const philosophy = {
   heading: "Our philosophy.",
-  text: "Vantra takes on the whole system, not a piece of it. The same senior team stays on the work from the first meeting to launch.",
+  text: "The old agency model is slow and stuck in its ways. So we rebuilt it around AI: faster work, newer tools, and one team for your website, your marketing and your automation.",
   strip: [
     {
       src: "/assets/images/image-8834b751.avif",
@@ -80,25 +80,25 @@ export const philosophy = {
 export const principles: Principle[] = [
   {
     label: bracket("Core value 01", 5, 6),
-    title: "Fewer people, further in.",
-    text: "A project runs with three or four seniors, not a rotating cast. The people in the first meeting are the people who ship it, and nothing is handed down mid-flight. Fewer hands means fewer translations, and every decision keeps the context that produced it.",
+    title: "Speed is a feature.",
+    text: "AI runs through every part of how we work, from the first draft to the final build. That cuts out the waiting, so you see real work sooner and get to market before the moment has passed. Fast doesn't mean rushed. It means our hours go on thinking and polish, not on jobs a machine can do in minutes.",
   },
   {
     label: bracket("Core value 02", 6),
-    title: "Decide slowly, once.",
-    text: "Positioning takes the time it takes. Everything downstream moves faster when the argument underneath it is settled, so we hold the first decision until it holds. Once it does, identity and interface stop being opinions and start being consequences.",
+    title: "Tomorrow's tools, today.",
+    text: "The way people find a business is changing. They ask ChatGPT where to eat, which clinic to trust and which agent to call. So we build with what's coming next: modern websites, AI search, chatbots and automation. You don't have to keep up with any of it. That's our job. Yours is to look like the one who's ahead.",
     modifier: "is-second",
   },
   {
     label: bracket("Core value 03", 6),
-    title: "Draw what ships.",
-    text: "We work in the browser with your engineers from the second week, so what gets approved in review is what goes live. No redraw between sign-off and launch, no handover document standing in for the thing itself, and no surprises in the last fortnight.",
+    title: "AI lifts. People decide.",
+    text: "AI gives us more ideas, more drafts and more options in less time. Then people take over. Every ad, page and video is directed, edited and signed off by a human who cares how it looks and what it says. You get the speed without the plastic, slightly-off look that everyone has learned to spot a mile away.",
     modifier: "is-third",
   },
   {
     label: bracket("Core value 04", 6),
-    title: "Own the whole system.",
-    text: "Identity, interface, and content are one problem. We take all three, or we say no and recommend someone else. A system that only half exists does not hold: the parts drift, the rules get reinterpreted, and a year later nothing reads as one brand.",
+    title: "Plain English, real results.",
+    text: "You shouldn't need a glossary to talk to your agency. We explain what we're doing, and why, in words you'd use yourself. Every project is scoped and quoted up front, and we measure what you care about: calls, bookings, enquiries and hours saved. If something isn't working, we'll tell you before you have to ask.",
     modifier: "is-last",
   },
 ];
@@ -112,51 +112,51 @@ export const profile = {
       { url: "/assets/images/image-4fdca60e.avif", width: 1000 },
     ],
   },
-  heading: ["2026", "Studio profile."],
-  text: "The 2026 Studio Profile sets out how an engagement runs, what each phase costs, and the five practices we take on — everything a first call would cover.",
+  heading: ["Coming soon", "Studio profile."],
+  text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud.",
   cardKind: ". PDF",
-  cardTitle: "Studio profile 2026",
+  cardTitle: "Studio profile",
 } as const;
 
 export const team = {
-  heading: ["The people", "on the file."],
-  caption: bracket("Six leads, one room"),
-  note: "No one you meet leaves the project",
+  heading: ["The people", "behind Neno."],
+  caption: bracket("Lorem ipsum dolor"),
+  note: "Lorem ipsum dolor sit amet elit",
   members: [
-    { name: "Mara Ostergaard", role: "Founder, principal designer", photo: "/assets/images/image-c5add160.avif" },
-    { name: "Joost Rijkaard", role: "Partner, strategy", photo: "/assets/images/image-f20f4ae6.avif" },
-    { name: "Ada Nkemdirim", role: "Design director, product", photo: "/assets/images/image-9e6d6e19.avif" },
-    { name: "Kenji Mori", role: "Director, content & motion", photo: "/assets/images/image-33267e90.avif" },
-    { name: "Priya Raghunathan", role: "Lead, design systems", photo: "/assets/images/image-d9f82bbb.avif" },
-    { name: "Ruben Vale", role: "Studio director", photo: "/assets/images/image-d984fb96.avif" },
+    { name: "Lorem Ipsum", role: "Lorem ipsum dolor sit", photo: "/assets/images/image-c5add160.avif" },
+    { name: "Dolor Sit", role: "Amet consectetur", photo: "/assets/images/image-f20f4ae6.avif" },
+    { name: "Amet Consectetur", role: "Adipiscing elit sed", photo: "/assets/images/image-9e6d6e19.avif" },
+    { name: "Adipiscing Elit", role: "Do eiusmod tempor", photo: "/assets/images/image-33267e90.avif" },
+    { name: "Sed Eiusmod", role: "Incididunt ut labore", photo: "/assets/images/image-d9f82bbb.avif" },
+    { name: "Tempor Incididunt", role: "Dolore magna", photo: "/assets/images/image-d984fb96.avif" },
   ] satisfies TeamMember[],
 };
 
 export const snapshot = {
   heading: "Studio snapshot.",
-  action: "Download the profile",
-  location: "Independent practice, Amsterdam — Lisbon",
-  founded: "Since 2017",
-  years: { number: "09", unit: "Years" },
+  action: "Lorem ipsum dolor",
+  location: "AI-era digital agency, Cyprus",
+  founded: "Lorem ipsum",
+  years: { number: "00", unit: "Lorem" },
   stats: [
-    { label: "Projects shipped", value: "24" },
-    { label: "Craft awards", value: "34" },
-    { label: "Studio people", value: "24" },
-    { label: "Repeat clients", value: "68%" },
+    { label: "Lorem ipsum", value: "00" },
+    { label: "Dolor sit", value: "00" },
+    { label: "Amet elit", value: "00" },
+    { label: "Sed eiusmod", value: "00%" },
   ] satisfies SnapshotStat[],
 };
 
 export const awards = {
   heading: ["Awards for", "the work."],
-  caption: "( 34 )",
-  note: "Judged after launch",
+  caption: "( 00 )",
+  note: "Lorem ipsum dolor",
   columns: ["Award", "Organisation", "Year"],
   items: [
-    { title: "Site of the Year — Northwind", organisation: "Awwwards", year: "2026" },
-    { title: "Brand identity — Sable", organisation: "D&AD Wood Pencil", year: "2025" },
-    { title: "Design team of the year", organisation: "Dutch Design Awards", year: "2025" },
-    { title: "Film & motion — Halcyon", organisation: "FWA", year: "2024" },
-    { title: "Independent studio of the year", organisation: "European Design", year: "2023" },
-    { title: "Interface — Fold", organisation: "CSS Design Awards", year: "2023" },
+    { title: "Lorem ipsum dolor sit amet", organisation: "Lorem ipsum", year: "0000" },
+    { title: "Consectetur adipiscing", organisation: "Dolor sit amet", year: "0000" },
+    { title: "Sed do eiusmod tempor", organisation: "Consectetur elit", year: "0000" },
+    { title: "Incididunt ut labore", organisation: "Sed", year: "0000" },
+    { title: "Ut enim ad minim veniam quis", organisation: "Eiusmod tempor", year: "0000" },
+    { title: "Duis aute irure", organisation: "Magna aliqua ut", year: "0000" },
   ] satisfies Award[],
 };

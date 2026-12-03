@@ -4,7 +4,7 @@ import type { JournalCategorySlug, JournalPost } from "./types";
 export const journal: JournalPost[] = [
   {
     slug: "what-a-brand-system-owes-its-engineers",
-    title: "What a brand system owes its engineers.",
+    title: "Lorem ipsum dolor sit amet consectetur.",
     date: "June 12, 2026",
     category: "brand-systems",
     cover: "/assets/images/image-c1c0c139.avif",
@@ -12,7 +12,7 @@ export const journal: JournalPost[] = [
   },
   {
     slug: "designing-in-the-browser",
-    title: "Designing in the browser",
+    title: "Sed do eiusmod tempor",
     date: "May 5, 2026",
     category: "interface",
     cover: "/assets/images/image-8e4e8541.avif",
@@ -20,7 +20,7 @@ export const journal: JournalPost[] = [
   },
   {
     slug: "inside-a-vantra-studio-week",
-    title: "Inside a Vantra studio week",
+    title: "Ut enim ad minim veniam",
     date: "April 21, 2026",
     category: "studio",
     cover: "/assets/images/image-0d9f9ece.avif",
@@ -28,7 +28,7 @@ export const journal: JournalPost[] = [
   },
   {
     slug: "why-we-price-in-outcomes",
-    title: "Why we price in outcomes, not hours.",
+    title: "Duis aute irure dolor in velit.",
     date: "March 2, 2026",
     category: "practice",
     cover: "/assets/images/image-bda08926.avif",

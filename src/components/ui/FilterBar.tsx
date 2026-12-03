@@ -42,12 +42,12 @@ export function WorkFilter() {
   );
 }
 
-/** Filter of the journal pages. As designed, its first pill reads "All work" although it links to the whole journal. */
+/** Filter of the journal pages: all notes, then one pill per journal category. */
 export function JournalFilter() {
   return (
     <FilterBar
       variant="journal"
-      all={{ label: "All work", href: "/journal" }}
+      all={{ label: "All notes", href: "/journal" }}
       links={journalCategories.map(({ slug, label }) => ({ label, href: `/journal-categories/${slug}` }))}
     />
   );

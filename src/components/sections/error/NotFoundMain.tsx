@@ -26,12 +26,12 @@ export function NotFoundMain() {
               <Label variant="light">{bracket("Error / 404", 5)}</Label>
               <div className="error_heading">
                 <Heading as="h1" size="h1" light inverse>
-                  <Lines lines={["This one ", "got away."]} />
+                  <Lines lines={["Even AI can't ", "find this one."]} />
                 </Heading>
               </div>
               <div className="error_description">
                 <p className="error_text">
-                  The page you asked for is gone, renamed, or never existed. The work, however, is all still here.
+                  The page you wanted has moved, been renamed, or never existed. The good stuff is all still here.
                 </p>
               </div>
               <div className="error_actions">

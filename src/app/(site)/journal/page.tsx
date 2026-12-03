@@ -15,7 +15,7 @@ export default function JournalPage() {
     <>
       <InitialHidden route="/journal" />
       <main className="main-wrapper">
-        <ContactHeader screenLabel="Journal header" label="Journal" heading={["Notes from", "the studio."]} />
+        <ContactHeader screenLabel="Journal header" label="Journal" heading={["Notes from", "the AI era."]} />
         <MoreJournalSection posts={journal.filter((post) => post.featured)} />
         <JournalIndexSection
           header={

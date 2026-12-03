@@ -42,7 +42,7 @@ export function Footer() {
               <div>
                 {"© 2026 "}
                 <Link href="/" className="link is-light">
-                  Vantra Studio
+                  Neno Studio
                 </Link>
                 {", powered by "}
                 <a href="https://nextjs.org/" target="_blank" rel="noopener noreferrer" className="link is-light">

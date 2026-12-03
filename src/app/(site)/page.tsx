@@ -38,13 +38,13 @@ export default function HomePage() {
                   <br />
                 </>,
                 <>
-                  Brand, product, campaign
+                  Web, marketing, AI
                   <br />
                 </>,
               ]}
             >
               <Heading size="h2">
-                <Lines lines={["Work", "that lasts."]} />
+                <Lines lines={["Work", "that sells."]} />
               </Heading>
             </SectionHeader>
           }
@@ -57,7 +57,7 @@ export default function HomePage() {
         <MoreJournalSection
           header={
             <SectionHeader>
-              <Heading size="h2">Notes from the studio.</Heading>
+              <Heading size="h2">Notes from the AI era.</Heading>
             </SectionHeader>
           }
           posts={journal.filter((post) => post.featured)}

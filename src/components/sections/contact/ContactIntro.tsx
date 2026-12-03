@@ -13,9 +13,9 @@ export function ContactIntro() {
         <div className="container-max">
           <div className="section_content">
             <SectionHeader center wrap={false}>
-              <Label>The studio reel</Label>
+              <Label>Get in touch</Label>
               <Heading as="h1" size="h1" center>
-                <Lines lines={["Tell us what", "you are building."]} />
+                <Lines lines={["Show us what", "needs fixing."]} />
               </Heading>
             </SectionHeader>
             <div className="direct_grid">

@@ -7,16 +7,16 @@ import type { Testimonial } from "@/data/types";
 import { cx } from "@/lib/cx";
 import { bracket } from "@/lib/text";
 
-/** "What clients say back": rating card followed by client quotes. */
+/** "Don't take our word for it": rating card followed by client quotes. */
 export function Testimonials() {
   return (
     <section id="testimonials" data-screen-label="Testimonials" className="section_testimonials">
       <div className="padding-global padding-section">
         <div className="container-max">
           <div className="section_content">
-            <SectionHeader meta={[bracket("4.9 / 5"), "Across every project since 2017"]}>
+            <SectionHeader meta={[bracket("0.0 / 5"), "Lorem ipsum dolor sit amet"]}>
               <Heading size="h2">
-                <Lines lines={["What clients", "say back."]} />
+                <Lines lines={["Don't take", "our word for it."]} />
               </Heading>
             </SectionHeader>
             <Slider prefix="testimonial">
