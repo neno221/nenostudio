@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CornerUpLeftIcon } from "@/components/ui/icons";
+import { HeroImage } from "@/components/ui/HeroImage";
 import { Label } from "@/components/ui/Label";
 import { journalCategoryLabel } from "@/data/journal-categories";
 import type { JournalPost } from "@/data/types";
@@ -27,7 +28,7 @@ export function ArticleHeader({ post, hero }: { post: JournalPost; hero: string 
               </h1>
             </div>
             <div className="article_hero">
-              <img src={hero} fetchPriority="high" alt="" className="image-cover" />
+              <HeroImage src={hero} />
             </div>
           </div>
         </div>

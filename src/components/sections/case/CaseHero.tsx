@@ -1,6 +1,6 @@
 import { Heading } from "@/components/ui/Heading";
+import { HeroImage } from "@/components/ui/HeroImage";
 import { Label } from "@/components/ui/Label";
-import { CoverImage } from "./CoverImage";
 
 interface CaseHeroProps {
   image: string;
@@ -14,7 +14,7 @@ export function CaseHero({ image, caption, title }: CaseHeroProps) {
   return (
     <section data-surface="dark" data-screen-label="Hero" className="section_hero">
       <div className="hero_image">
-        <CoverImage src={image} priority />
+        <HeroImage src={image} />
         <div className="hero_scrim" />
       </div>
       <div className="hero_content is-center">
