@@ -26,9 +26,9 @@ export function Statement() {
                 {LOGO_SETS.map((set) => (
                   <div key={set} className="statement_set">
                     {CLIENT_LOGOS.map((logo) => (
-                      <a key={logo} href="#" className="statement_client u-inline-block">
+                      <div key={logo} className="statement_client u-inline-block">
                         <img loading="lazy" src={logo} alt="" className="statement_client-logo" />
-                      </a>
+                      </div>
                     ))}
                   </div>
                 ))}
