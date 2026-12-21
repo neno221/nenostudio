@@ -27,7 +27,7 @@ export function ArticleHeader({ post, hero }: { post: JournalPost; hero: string 
               </h1>
             </div>
             <div className="article_hero">
-              <img src={hero} loading="lazy" alt="" className="image-cover" />
+              <img src={hero} fetchPriority="high" alt="" className="image-cover" />
             </div>
           </div>
         </div>

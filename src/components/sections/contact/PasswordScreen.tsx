@@ -9,7 +9,7 @@ export function PasswordScreen({ failed }: { failed: boolean }) {
       <div className="hero_image">
         <img
           src="/assets/images/image-c1cc5210.avif"
-          loading="lazy"
+          fetchPriority="high"
           sizes="(max-width: 2048px) 100vw, 2048px"
           srcSet="/assets/images/image-e0b95689.avif 500w, /assets/images/image-24966f45.avif 800w, /assets/images/image-8e42a2d2.avif 1080w, /assets/images/image-c47762f9.avif 1600w, /assets/images/image-fc0ae002.avif 2000w, /assets/images/image-c1cc5210.avif 2048w"
           alt=""

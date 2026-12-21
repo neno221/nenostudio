@@ -14,7 +14,7 @@ export function CaseHero({ image, caption, title }: CaseHeroProps) {
   return (
     <section data-surface="dark" data-screen-label="Hero" className="section_hero">
       <div className="hero_image">
-        <CoverImage src={image} />
+        <CoverImage src={image} priority />
         <div className="hero_scrim" />
       </div>
       <div className="hero_content is-center">

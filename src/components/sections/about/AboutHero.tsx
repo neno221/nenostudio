@@ -10,7 +10,7 @@ export function AboutHero() {
   return (
     <section id="studio" className="section_about-hero">
       <div className="about-hero_media">
-        <ResponsiveImage image={aboutHero.image} className="image-cover" />
+        <ResponsiveImage image={aboutHero.image} className="image-cover" priority />
       </div>
       <div className="about-hero_scrim" />
       <div className="about-hero_content">
