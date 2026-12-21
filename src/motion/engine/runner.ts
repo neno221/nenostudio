@@ -7,9 +7,8 @@
  * with SplitText (and rebuilds the affected timelines in place when a split re-runs) and finally marks the document
  * ready (`motion-ready` class) so the pre-animation hidden state stops applying.
  *
- * The three GSAP entry points are injected, so the module never touches the DOM or `window` at import time and can be
- * bundled on its own for verification. Semantics are intentionally identical to the reference implementation: do not
- * "simplify" the quirks noted below (they are what make the motion match).
+ * The three GSAP entry points are injected, so the module never touches the DOM or `window` at import time. The motion
+ * data was authored against the quirks noted below: "simplifying" them changes how the site moves.
  */
 import type { gsap as GsapStatic } from "gsap";
 import type { ScrollTrigger as ScrollTriggerStatic } from "gsap/ScrollTrigger";
@@ -96,14 +95,9 @@ export interface RunnerOptions {
   ids: readonly string[];
   /** component id -> css selector of the instance root (default: `scope.component.root` of the interaction) */
   componentRoots?: Record<string, string>;
-  /** class added to <html> once everything is registered (default 'motion-ready'); pass '' to skip */
-  readyClass?: string;
-  doc?: Document;
-  win?: Window;
 }
 export interface Runner {
   destroy(): void;
-  timelines: () => Timeline[];
 }
 
 // ---------------------------------------------------------------------------------------------------- internals
@@ -129,8 +123,6 @@ const stateOf = (s: Sub): SubState => s.rebuildState;
 
 export function initMotion(opts: RunnerOptions): Runner {
   const { gsap, ScrollTrigger, SplitText, data } = opts;
-  const doc = opts.doc ?? document;
-  const win = opts.win ?? window;
   const ac = new AbortController();
   const byId = new Map(data.interactions.map((i) => [i.id, i]));
   const subs: Sub[] = [];
@@ -149,7 +141,7 @@ export function initMotion(opts: RunnerOptions): Runner {
   // ------------------------------------------------------------------ target resolution
   const qsa = (sel: string): Element[] => {
     try {
-      return [...doc.querySelectorAll(sel)];
+      return [...document.querySelectorAll(sel)];
     } catch {
       return [];
     }
@@ -170,10 +162,10 @@ export function initMotion(opts: RunnerOptions): Runner {
         base = trig && trig.parentElement instanceof HTMLElement ? [trig.parentElement] : [];
         break;
       case "body":
-        base = [doc.body];
+        base = [document.body];
         break;
       case "viewport":
-        base = [doc.documentElement];
+        base = [document.documentElement];
         break;
       default:
         base = [];
@@ -302,7 +294,7 @@ export function initMotion(opts: RunnerOptions): Runner {
       const s = splitKind(a);
       if (s === "none") continue;
       for (const el of collectTargets(a, trig, it)) {
-        if (el === doc.body) continue;
+        if (el === document.body) continue;
         (m.get(el) ?? m.set(el, new Set()).get(el)!).add(s);
       }
     }
@@ -520,6 +512,13 @@ export function initMotion(opts: RunnerOptions): Runner {
     }
   }
 
+  /** Exposes whether a toggle's panel is open, and keeps the links of a closed panel out of the Tab order. */
+  function setExpanded(toggle: Element, expanded: boolean) {
+    toggle.setAttribute("aria-expanded", String(expanded));
+    const panel = document.getElementById(toggle.getAttribute("aria-controls") ?? "");
+    if (panel) panel.inert = !expanded;
+  }
+
   // ------------------------------------------------------------------ triggers
   function bindTrigger(
     trg: Trigger,
@@ -536,7 +535,7 @@ export function initMotion(opts: RunnerOptions): Runner {
       if (!sub) return;
       loadQueue.push(() => {
         const go = () => run(sub.tl, trg.control);
-        if (sub.splitLines) void doc.fonts.ready.then(go);
+        if (sub.splitLines) void document.fonts.ready.then(go);
         else go();
       });
       return;
@@ -549,8 +548,21 @@ export function initMotion(opts: RunnerOptions): Runner {
         const type = (trg.pluginConfig?.type as string | undefined) ?? "mouseenter";
         if (type === "mouseenter" || type === "mouseleave") listen(el, type, () => run(sub.tl, trg.control));
       } else if (trg.kind === "click") {
-        // one listener per element; togglePlayReverse is idempotent per click so this is equivalent to a delegated handler
-        listen(el, "click", () => run(sub.tl, trg.control));
+        const toggle = el.matches("[aria-expanded]") ? el : el.querySelector("[aria-expanded]");
+        listen(el, "click", () => {
+          run(sub.tl, trg.control);
+          if (toggle) setExpanded(toggle, !sub.tl.reversed());
+        });
+        if (toggle) {
+          // toggles are `div role="button"`: unlike on a real button, the browser does not turn Enter and Space into clicks
+          listen(toggle, "keydown", (e) => {
+            const { key, repeat } = e as KeyboardEvent;
+            if (e.target !== toggle || (key !== "Enter" && key !== " ")) return;
+            e.preventDefault();
+            if (!repeat) (toggle as HTMLElement).click();
+          });
+          cleanups.push(() => setExpanded(toggle, false));
+        }
       } else if (trg.kind === "scroll" && trg.scrollTrigger) {
         const s = trg.scrollTrigger;
         const id = `st_${it.timeline.id}_${it.id}_${(el as HTMLElement).id || Math.random().toString(16).slice(2, 10)}`;
@@ -655,9 +667,9 @@ export function initMotion(opts: RunnerOptions): Runner {
   // MediaQueryLists. Record them while a context registers its queries and detach them in destroy().
   const mediaListenerRemovers: Array<() => void> = [];
   function trackMediaListeners(run: () => void) {
-    const original = win.matchMedia;
-    win.matchMedia = (query: string) => {
-      const mql = original.call(win, query);
+    const original = window.matchMedia;
+    window.matchMedia = (query: string) => {
+      const mql = original.call(window, query);
       if (typeof mql.addListener === "function") {
         const add = mql.addListener.bind(mql);
         mql.addListener = (cb) => {
@@ -678,7 +690,7 @@ export function initMotion(opts: RunnerOptions): Runner {
     try {
       run();
     } finally {
-      win.matchMedia = original;
+      window.matchMedia = original;
     }
   }
   function register(it: Interaction) {
@@ -706,9 +718,8 @@ export function initMotion(opts: RunnerOptions): Runner {
         );
         if (!matched) setupInteraction(it); // when a listed breakpoint matches nothing is built or bound ("don't animate")
         return () => {
-          // Same as the export's engine: destroying a timeline that was built (the interaction was active) also reverts every
-          // split-text instance, because its split registry is global. Crossing a breakpoint therefore un-splits the headings
-          // for good (they are not split again), and this port keeps that behaviour.
+          // Tearing down an interaction that was built also reverts every split-text instance, because the split registry is
+          // global. Crossing a breakpoint therefore un-splits the headings for good: they stay visible, without the line effect.
           const built = perInteractionCleanup.has(it.id);
           teardownInteraction(it.id);
           if (built) revertSplits();
@@ -726,8 +737,8 @@ export function initMotion(opts: RunnerOptions): Runner {
   loadQueue.length = 0;
   if (scrollTriggers.size > 0) {
     // body size changes refresh the scroll triggers once the viewport itself has been stable (resize handling)
-    let w = win.innerWidth;
-    let h = win.innerHeight;
+    let w = window.innerWidth;
+    let h = window.innerHeight;
     let pw = w;
     let ph = h;
     const debounce = (fn: () => void, ms: number, leading: boolean) => {
@@ -749,11 +760,11 @@ export function initMotion(opts: RunnerOptions): Runner {
     const onResize = () => {
       clearTimeout(rt);
       rt = setTimeout(() => {
-        h = win.innerHeight;
-        w = win.innerWidth;
+        h = window.innerHeight;
+        w = window.innerWidth;
       }, 200);
     };
-    win.addEventListener("resize", onResize, { signal: ac.signal });
+    window.addEventListener("resize", onResize, { signal: ac.signal });
     const setPrev = debounce(
       () => {
         ph = h;
@@ -771,19 +782,17 @@ export function initMotion(opts: RunnerOptions): Runner {
     );
     ro = new ResizeObserver((entries) => {
       for (const e of entries) {
-        if (e.target === doc.body) {
+        if (e.target === document.body) {
           setPrev();
           check();
         }
       }
     });
-    if (doc.body) ro.observe(doc.body);
+    if (document.body) ro.observe(document.body);
   }
-  const readyClass = opts.readyClass ?? "motion-ready";
-  if (readyClass) doc.documentElement.classList.add(readyClass); // last: from here on the pre-animation hidden state no longer applies
+  document.documentElement.classList.add("motion-ready"); // last: from here on the pre-animation hidden state no longer applies
 
   return {
-    timelines: () => subs.map((s) => s.tl),
     destroy() {
       ac.abort();
       ro?.disconnect();
@@ -795,7 +804,7 @@ export function initMotion(opts: RunnerOptions): Runner {
       for (const st of scrollTriggers.values()) st.kill();
       scrollTriggers.clear();
       revertSplits();
-      if (readyClass) doc.documentElement.classList.remove(readyClass);
+      document.documentElement.classList.remove("motion-ready");
     },
   };
 }
