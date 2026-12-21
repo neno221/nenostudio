@@ -2,13 +2,27 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef } from "react";
-import { cancelAnchorScroll, installAnchors } from "./anchors";
+import { cancelAnchorScroll, installAnchors, prefersReducedMotion } from "./anchors";
 import { componentRoots, runnerData } from "./data/interactions.generated";
-import { whenLoaded } from "./engine/boot";
+import { whenReady } from "./engine/boot";
 import { interactionIdsFor } from "./engine/route-key";
 import { initMotion, type Runner } from "./engine/runner";
 import { loadGsap } from "./gsap";
 import { createLenis, getLenis, setLenis } from "./lenis";
+
+declare global {
+  interface Window {
+    /** set by the inline script in the root layout */
+    cancelMotionFallback?: () => void;
+  }
+}
+
+/** Interactions that only answer to the visitor's pointer or keyboard: nothing moves by itself or because of scrolling. */
+const userStartedIds = new Set(
+  runnerData.interactions
+    .filter(({ triggers }) => triggers.every(({ kind }) => kind === "click" || kind === "hover"))
+    .map(({ id }) => id),
+);
 
 /**
  * A full page load starts with nothing focused and the next Tab going to the first focusable element of the page. On a soft
@@ -42,22 +56,6 @@ function resetLenis() {
   lenis.start();
 }
 
-/**
- * ScrollTrigger's refresh scrolls to the top and back. Done at a non-zero offset (a hash link, back/forward with a restored
- * position) the browser delivers a scroll event without net movement right after one with movement, and Lenis treats that
- * as "the native scroll is still going on": `lenis-scrolling` then stays on <html> until the next scroll. A full page load
- * never gets there (its refresh runs before the position is restored). Once those events have been delivered, put Lenis
- * back to rest.
- */
-function resetLenisAfterRefresh() {
-  requestAnimationFrame(() =>
-    requestAnimationFrame(() => {
-      const lenis = getLenis();
-      if (lenis && lenis.isScrolling === "native" && lenis.velocity === 0) resetLenis();
-    }),
-  );
-}
-
 /** true once the motion layer has started in this document: every later start is a soft (client-side) navigation */
 let booted = false;
 /** pathname the motion layer was last started for (scroll reset only when the page really changed) */
@@ -68,8 +66,11 @@ let lastStartedPath: string | null = null;
  *
  * - once: smooth scrolling (Lenis) and link handling (placeholder links, same-page hash scroll);
  * - per pathname: emulate a fresh page load. The previous page's motion is torn down (timelines, scroll triggers, text
- *   splits reverted; `motion-ready` removed so the pre-animation hidden state applies again), then, once the page has
+ *   splits reverted; `motion-ready` removed so the pre-animation hidden state applies again), then, once the fonts have
  *   loaded, the route's interactions are registered and `motion-ready` is set.
+ *
+ * With "reduce motion" on there is no smooth scrolling, and only the interactions in `userStartedIds` are registered:
+ * everything the others would reveal is simply there.
  *
  * Idempotent under React strict mode (double-invoked effects) and Fast Refresh: every start is cancelled by its cleanup
  * and `destroy()` is safe to call on anything that was started.
@@ -81,6 +82,7 @@ export default function MotionRoot() {
   // smooth scroll + anchors: one instance for the lifetime of the layout
   useEffect(() => {
     const uninstallAnchors = installAnchors();
+    if (prefersReducedMotion()) return uninstallAnchors;
     const lenis = createLenis();
     setLenis(lenis);
     return () => {
@@ -104,12 +106,15 @@ export default function MotionRoot() {
 
   // start of the incoming page
   useEffect(() => {
+    // from here on this effect sets `motion-ready`, whatever happens; the fallback would show the page mid-navigation
+    window.cancelMotionFallback?.();
     let cancelled = false;
     const soft = booted;
     if (soft && lastStartedPath !== pathname) resetFocusAfterNavigation();
     void (async () => {
       try {
-        const [kit] = await Promise.all([loadGsap(), whenLoaded(soft)]);
+        const { gsap, ScrollTrigger, SplitText } = loadGsap();
+        await whenReady();
         if (cancelled) return;
         if (soft && lastStartedPath !== pathname && !location.hash) {
           // the router has already reset the scroll position; make smooth scrolling agree before positions are measured
@@ -120,18 +125,21 @@ export default function MotionRoot() {
           }
         }
         const scrollBefore = window.scrollY;
+        // `motion-ready` already set means the fallback has shown the page: hiding it again to play its reveals would flicker
+        const still = prefersReducedMotion() || document.documentElement.classList.contains("motion-ready");
+        const ids = interactionIdsFor(pathname);
         runnerRef.current = initMotion({
-          gsap: kit.gsap,
-          ScrollTrigger: kit.ScrollTrigger,
-          SplitText: kit.SplitText,
+          gsap,
+          ScrollTrigger,
+          SplitText,
           data: runnerData,
-          ids: interactionIdsFor(pathname),
+          ids: still ? ids.filter((id) => userStartedIds.has(id)) : ids,
           componentRoots,
         });
         booted = true;
         lastStartedPath = pathname;
         if (soft) {
-          kit.ScrollTrigger.refresh();
+          ScrollTrigger.refresh();
           // Tearing down the previous page's triggers made ScrollTrigger record the scroll position it restores after a
           // refresh(); a page without triggers of its own lets that stale value win and the page would jump back to the
           // old offset. Whatever the refresh did, the page stays where the router left it.
@@ -142,7 +150,6 @@ export default function MotionRoot() {
               lenis.scrollTo(scrollBefore, { immediate: true, force: true });
             } else window.scrollTo({ top: scrollBefore, left: 0, behavior: "instant" });
           }
-          if (window.scrollY !== 0) resetLenisAfterRefresh();
         }
       } catch (err) {
         // never leave the page in its pre-animation hidden state
