@@ -9,7 +9,7 @@ interface SubmitButtonProps {
 
 /** Form submit button with the arrow chip (the static twin of `Button`). */
 export function SubmitButton({ variant = "brand", children }: SubmitButtonProps) {
-  const base = variant === "base" && "v-ba2f8215";
+  const base = variant === "base" && "is-base";
 
   return (
     <button className={cx("button", base)}>

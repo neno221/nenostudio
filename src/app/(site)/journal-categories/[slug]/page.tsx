@@ -30,11 +30,7 @@ export default async function JournalCategoryPage({ params }: PageProps<"/journa
       <InitialHidden route={`/journal-categories/${slug}`} />
       <main className="main-wrapper">
         <ContactHeader screenLabel="Journal header" label={category.label} heading={category.heading} />
-        <JournalIndexSection
-          posts={journalInCategory(category.slug)}
-          contentId="node-_2423deb7-0c45-4642-0779-f4b59edc17e2-9fadfef2"
-          footer={<JournalFilter />}
-        />
+        <JournalIndexSection posts={journalInCategory(category.slug)} footer={<JournalFilter />} />
       </main>
       <Careers />
     </>

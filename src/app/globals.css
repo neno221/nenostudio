@@ -350,6 +350,15 @@ button, [type="button"], [type="reset"] {
   display: none;
 }
 
+/* Without scripting, the form handler redirects to the matching note's id. */
+.form-done:target, .form-fail:target {
+  display: block;
+}
+
+.form_grid:has(~ .form-done:target) {
+  display: none;
+}
+
 label {
   margin-bottom: 5px;
   font-weight: bold;
@@ -1013,7 +1022,6 @@ blockquote {
 
 .nav_logo-link {
   height: var(--spaces-space-2x);
-  transform: scale3d(1none, 1none, 1none);
   color: var(--theme-text-colors-primary);
   transform-style: preserve-3d;
   flex: none;
@@ -1183,7 +1191,6 @@ blockquote {
   grid-column-gap: var(--grid-gutter);
   grid-row-gap: var(--grid-gutter);
   grid-auto-columns: 1fr;
-  grid-template-columns: repeat(auto-fit, undefinedundefined) 200px;
   grid-template-rows: auto;
   align-items: stretch;
   display: grid;
@@ -1407,7 +1414,6 @@ blockquote {
 }
 
 .faq_list {
-  border-top: 1px solid var(--theme-layers-ink-16);
   flex-direction: column;
   grid-column: 7 / 13;
   min-width: 0;
@@ -1672,7 +1678,7 @@ blockquote {
 
 .work_cell {
   aspect-ratio: 4 / 4;
-  grid-column-start: span 6;
+  grid-column: span 1 / span 1;
   display: flex;
 }
 
@@ -1775,12 +1781,12 @@ blockquote {
   text-transform: uppercase;
 }
 
-.label-mono:where(.v-e74df528) {
+.label-mono:where(.is-small) {
   color: var(--theme-text-colors-tertiary);
   font-size: var(--typography-all-font-size-size-xs);
 }
 
-.label-mono:where(.v-daa7ce05), .label-mono.light {
+.label-mono:where(.is-light), .label-mono.light {
   color: var(--theme-text-colors-secondary);
 }
 
@@ -1927,7 +1933,7 @@ blockquote {
   display: flex;
 }
 
-.testimonial_card:where(.v-36aad506) {
+.testimonial_card:where(.is-alternate) {
   flex-flow: column-reverse;
 }
 
@@ -1978,7 +1984,6 @@ blockquote {
   background-color: var(--theme-neutral-colors-shade-85);
   width: 34px;
   height: 34px;
-  box-shadow: 0 0 0 2px var(--theme-neutral-colors-ink);
   border-radius: 999px;
   flex: none;
   display: block;
@@ -2243,7 +2248,7 @@ blockquote {
   color: var(--theme-text-colors-primary);
 }
 
-.heading:where(.v-45f8c2ad), .heading.light-2 {
+.heading:where(.is-light), .heading.light-2 {
   color: var(--theme-text-colors-secondary);
 }
 
@@ -2293,14 +2298,14 @@ blockquote {
   font-size: var(--typography-all-font-size-size-xs);
   font-weight: var(--typography-font-weight-normal);
   text-transform: uppercase;
-  grid-column: 6 / 9;
+  grid-column: span 1 / span 1;
 }
 
 .live_progress {
   grid-row-gap: var(--spaces-space-0-625x);
   row-gap: var(--spaces-space-0-625x);
   flex-direction: column;
-  grid-column: 9 / 11;
+  grid-column: span 1 / span 1;
   width: 100%;
   display: flex;
 }
@@ -2321,27 +2326,27 @@ blockquote {
   display: block;
 }
 
-.live_bar:where(.v-92983c1a) {
-  width: 45%;
-}
-
-.live_bar:where(.v-5cc88c9b) {
-  width: 60%;
-}
-
-.live_bar:where(.v-2ca7ed1c) {
-  width: 75%;
-}
-
-.live_bar:where(.v-259041a3) {
+.live_bar:where(.is-progress-15) {
   width: 15%;
 }
 
-.live_bar:where(.v-c93fda29) {
+.live_bar:where(.is-progress-30) {
   width: 30%;
 }
 
-.live_bar:where(.v-ce12b520) {
+.live_bar:where(.is-progress-45) {
+  width: 45%;
+}
+
+.live_bar:where(.is-progress-60) {
+  width: 60%;
+}
+
+.live_bar:where(.is-progress-75) {
+  width: 75%;
+}
+
+.live_bar:where(.is-progress-90) {
   width: 90%;
 }
 
@@ -2357,7 +2362,7 @@ blockquote {
   font-size: var(--typography-all-font-size-size-xs);
   font-weight: var(--typography-font-weight-medium);
   text-transform: uppercase;
-  grid-column: 11 / 13;
+  grid-column: span 1 / span 1;
   justify-self: end;
 }
 
@@ -2369,6 +2374,10 @@ blockquote {
   grid-auto-columns: 1fr;
   align-items: center;
   display: grid;
+}
+
+.live_col.is-right {
+  grid-area: span 1 / span 1 / span 1 / span 1;
 }
 
 .live_progress-meta-wrap {
@@ -2517,18 +2526,13 @@ blockquote {
   display: inline-flex;
 }
 
-.button:where(.v-34dc6f24) {
-  background-color: var(--theme-button-colors-base-bg);
-  color: var(--theme-button-colors-base-text);
-}
-
-.button:where(.v-d10c3deb) {
+.button:where(.is-ghost) {
   background-color: var(--theme-button-colors-ghost-bg);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
 }
 
-.button:where(.v-ba2f8215), .button.light-3 {
+.button:where(.is-base), .button.light-3 {
   background-color: var(--theme-button-colors-base-bg);
   color: var(--theme-button-colors-base-text);
 }
@@ -2547,12 +2551,11 @@ blockquote {
   overflow: hidden;
 }
 
-.button_chip:where(.v-34dc6f24), .button_chip:where(.v-ba2f8215), .button_chip.light-5 {
+.button_chip:where(.is-base), .button_chip.light-5 {
   background-color: var(--theme-neutral-colors-shade-45);
 }
 
 .button_icon {
-  border-radius: var(--border-radius-xxs);
   width: 1em;
   height: 1em;
   color: var(--theme-button-colors-brand-text);
@@ -2562,7 +2565,7 @@ blockquote {
   display: flex;
 }
 
-.button_icon:where(.v-34dc6f24), .button_icon:where(.v-ba2f8215), .button_icon.light-6 {
+.button_icon:where(.is-base), .button_icon.light-6 {
   color: var(--theme-button-colors-base-text);
 }
 
@@ -3444,6 +3447,7 @@ blockquote {
 }
 
 .principle_text-col {
+  justify-self: end;
   padding-right: var(--spaces-space-1x);
 }
 
@@ -4171,6 +4175,7 @@ blockquote {
 }
 
 .journal-index_content {
+  grid-area: span 1 / span 1 / span 1 / span 1;
   justify-content: flex-start;
   align-items: center;
   display: flex;
@@ -4417,7 +4422,12 @@ blockquote {
   }
 
   .live_col.is-left {
+    grid-area: span 1 / span 1 / span 1 / span 1;
     grid-template-columns: 1fr;
+  }
+
+  .live_col.is-right {
+    grid-column: span 2 / span 2;
   }
 
   .services_slider {
@@ -4632,6 +4642,14 @@ blockquote {
     display: none;
   }
 
+  .live_progress-wrap {
+    grid-area: span 1 / span 2 / span 1 / span 2;
+  }
+
+  .live_col.is-left, .live_col.is-right {
+    grid-column: span 1 / span 1;
+  }
+
   .live_col.is-right {
     grid-column-gap: var(--spaces-space-0-75x);
     grid-row-gap: var(--spaces-space-0-75x);
@@ -4824,20 +4842,12 @@ blockquote {
   }
 }
 
-#node-a39d3a74-2c53-c385-9101-d1a208cb6e96-4b18a35c, #node-c1a4c094-e8c5-19de-38f6-b5f5460b4c6d-4b18a35c, #node-c1a4c094-e8c5-19de-38f6-b5f5460b4ca0-4b18a35c {
+#node-c1a4c094-e8c5-19de-38f6-b5f5460b4c6d-4b18a35c, #node-c1a4c094-e8c5-19de-38f6-b5f5460b4ca0-4b18a35c {
   grid-column: span 1 / span 1;
 }
 
-#node-_1f45aa6b-be37-27cd-7759-2e731c13c1bc-4b18a35c, #node-_47de7245-676f-0f7e-d2ff-16e03d6be6ba-3d6be6b6 {
-  grid-area: span 1 / span 1 / span 1 / span 1;
-}
-
-#node-_47de7245-676f-0f7e-d2ff-16e03d6be6bb-3d6be6b6, #node-_47de7245-676f-0f7e-d2ff-16e03d6be6c6-3d6be6b6, #node-a3e5623f-72f5-249d-71ea-5b12bd1a359c-bd1a359c, #node-_7e1477df-7c83-4c66-9b83-6bdf438750f1-35d30490, #node-f1351013-93c2-ce4a-18cd-20a3f71179f5-35d30490, #node-f1351013-93c2-ce4a-18cd-20a3f7117a15-35d30490 {
+#node-_7e1477df-7c83-4c66-9b83-6bdf438750f1-35d30490, #node-f1351013-93c2-ce4a-18cd-20a3f71179f5-35d30490, #node-f1351013-93c2-ce4a-18cd-20a3f7117a15-35d30490 {
   grid-column: span 1 / span 1;
-}
-
-#node-_099d4508-55da-f07c-5bf0-002a9d56295b-9d562953 {
-  justify-self: end;
 }
 
 #node-_65879455-9778-fe26-9134-53f06ad93e36-8255bc03, #node-_82132ab3-e942-812a-0e4d-0e318c453aa2-8255bc03, #node-a1dce7c5-9aec-20e5-98ac-8d5d9f252903-8255bc03, #node-_115d6189-b6d1-bc05-608d-e087d4fd9027-8255bc03, #node-_42eb68c4-b5d7-7b53-e218-9454ead551e0-8255bc03, #node-_830f2754-c843-98a4-9775-0fabf3b0c83e-8255bc03, #node-_2caf7b18-0ee8-9df3-aa60-2a2709cb420c-8255bc03, #node-f6c0471a-f232-7209-db1f-ecc944c0ea1b-8255bc03, #node-fc77de08-58b6-eb68-5488-2461415c140f-8255bc03, #node-_08934a63-c0ac-740c-3b42-53af77c19623-8255bc03, #node-ab5c3f98-196b-801f-98f8-337b6eb6a08b-8255bc03, #node-_7c8f5434-1636-241f-bbb9-12b6cde2e761-8255bc03, #node-_33bcfa3e-cd51-4cc0-a3fd-102c221524b0-8255bc03, #node-_65879455-9778-fe26-9134-53f06ad93e3b-8255bc03, #node-_65879455-9778-fe26-9134-53f06ad93e40-8255bc03, #node-_65879455-9778-fe26-9134-53f06ad93e45-8255bc03, #node-_65879455-9778-fe26-9134-53f06ad93e4a-8255bc03, #node-_65879455-9778-fe26-9134-53f06ad93e4f-8255bc03, #node-_65879455-9778-fe26-9134-53f06ad93e54-8255bc03, #node-_65879455-9778-fe26-9134-53f06ad93e59-8255bc03, #node-_65879455-9778-fe26-9134-53f06ad93e5e-8255bc03, #node-_65879455-9778-fe26-9134-53f06ad93e63-8255bc03, #node-_65879455-9778-fe26-9134-53f06ad93e68-8255bc03, #node-_65879455-9778-fe26-9134-53f06ad93e6d-8255bc03, #node-_65879455-9778-fe26-9134-53f06ad93e72-8255bc03, #node-_65879455-9778-fe26-9134-53f06ad93e77-8255bc03, #node-_65879455-9778-fe26-9134-53f06ad93e7c-8255bc03, #node-_65879455-9778-fe26-9134-53f06ad93e81-8255bc03, #node-_65879455-9778-fe26-9134-53f06ad93e86-8255bc03 {
@@ -4856,41 +4866,9 @@ blockquote {
   grid-area: span 1 / span 3 / span 1 / span 3;
 }
 
-#node-_89c78751-9a84-31e7-bf4c-27217a9f8bfb-ef3e036e, #node-aa3728fe-a2dc-be9b-e22e-67d4afb70787-bf70276a {
-  grid-column: span 1 / span 1;
-}
-
-#node-_2423deb7-0c45-4642-0779-f4b59edc17e2-9fadfef2, #node-d329d3c4-fa88-a73f-69e7-671d614fee5a-8d7ec54e {
-  grid-area: span 1 / span 1 / span 1 / span 1;
-}
-
-@media screen and (max-width: 767px) {
-  #node-_47de7245-676f-0f7e-d2ff-16e03d6be6b7-3d6be6b6 {
-    grid-area: span 1 / span 1 / span 1 / span 1;
-  }
-
-  #node-_47de7245-676f-0f7e-d2ff-16e03d6be6ba-3d6be6b6 {
-    grid-column: span 2 / span 2;
-  }
-}
-
 @media screen and (max-width: 479px) {
-  #node-e4aa54f1-4304-95a9-5a7f-58214c2b51da-4c2b51d7, #node-e4aa54f1-4304-95a9-5a7f-58214c2b51e0-4c2b51d7, #node-_47de7245-676f-0f7e-d2ff-16e03d6be6b7-3d6be6b6, #node-_47de7245-676f-0f7e-d2ff-16e03d6be6ba-3d6be6b6 {
+  #node-e4aa54f1-4304-95a9-5a7f-58214c2b51da-4c2b51d7, #node-e4aa54f1-4304-95a9-5a7f-58214c2b51e0-4c2b51d7 {
     grid-column: span 1 / span 1;
-  }
-
-  #node-_47de7245-676f-0f7e-d2ff-16e03d6be6bb-3d6be6b6 {
-    order: 2;
-    grid-column: span 1 / span 1;
-  }
-
-  #node-_61e55290-b777-d7c7-a543-fc0df3adf323-3d6be6b6 {
-    order: 1;
-    grid-area: span 1 / span 2 / span 1 / span 2;
-  }
-
-  #node-_47de7245-676f-0f7e-d2ff-16e03d6be6c6-3d6be6b6 {
-    order: 3;
   }
 
   #node-_65879455-9778-fe26-9134-53f06ad93e9b-8255bc03 {

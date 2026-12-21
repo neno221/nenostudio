@@ -3,9 +3,6 @@ import { Label } from "@/components/ui/Label";
 import { principles } from "@/data/about";
 import { cx } from "@/lib/cx";
 
-/** Grid cell id shared by the text column of every row. */
-const TEXT_COL_ID = "node-_099d4508-55da-f07c-5bf0-002a9d56295b-9d562953";
-
 /** "Core values": numbered principles stacked as sticky rows. */
 export function Principles() {
   return (
@@ -23,7 +20,7 @@ export function Principles() {
                     <div className="principle_header">
                       <Heading>{title}</Heading>
                     </div>
-                    <div id={TEXT_COL_ID} className="principle_text-col">
+                    <div className="principle_text-col">
                       <div className="principle_text-col-wrap">
                         <p className="principle_text">{text}</p>
                       </div>

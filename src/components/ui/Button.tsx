@@ -11,10 +11,10 @@ interface ButtonProps {
 
 /** Link button with a rolling label and arrow chip. */
 export function Button({ href, variant = "brand", children }: ButtonProps) {
-  const base = variant === "base" && "v-34dc6f24";
+  const base = variant === "base" && "is-base";
 
   return (
-    <NavLink data-link-action="link" href={href} className={cx("button", base, variant === "ghost" && "v-d10c3deb", "u-inline-block")}>
+    <NavLink data-link-action="link" href={href} className={cx("button", base, variant === "ghost" && "is-ghost", "u-inline-block")}>
       <div className="button_text-col">
         <div data-link-action="text-row-01" className="button_text-row">
           <div className="button_text">{children}</div>

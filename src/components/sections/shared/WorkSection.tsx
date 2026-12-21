@@ -5,8 +5,6 @@ import { cx } from "@/lib/cx";
 
 interface WorkSectionProps {
   items: WorkItem[];
-  /** Element id repeated on every grid cell (grid placement hook, differs per page). */
-  cellId: string;
   headingLevel?: 2 | 3;
   /** Home-page treatment: section spacing and scroll-reveal hooks on the cards. */
   featured?: boolean;
@@ -17,7 +15,7 @@ interface WorkSectionProps {
 }
 
 /** Grid of case study cards. */
-export function WorkSection({ items, cellId, headingLevel, featured, header, footer }: WorkSectionProps) {
+export function WorkSection({ items, headingLevel, featured, header, footer }: WorkSectionProps) {
   return (
     <section id="work" data-screen-label="Selected work" className="section_work">
       <div className={cx("padding-global", featured && "padding-section is-work")}>
@@ -27,7 +25,7 @@ export function WorkSection({ items, cellId, headingLevel, featured, header, foo
             <div className="work_list cms-list">
               <div role="list" className="work_grid cms-items">
                 {items.map((item) => (
-                  <div key={item.slug} id={cellId} role="listitem" className="work_cell cms-item">
+                  <div key={item.slug} role="listitem" className="work_cell cms-item">
                     <WorkCard item={item} headingLevel={headingLevel} reveal={featured} />
                   </div>
                 ))}

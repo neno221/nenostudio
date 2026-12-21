@@ -31,11 +31,7 @@ export default async function CategoryPage({ params }: PageProps<"/categories/[s
       <InitialHidden route={`/categories/${slug}`} />
       <main className="main-wrapper">
         <ContactHeader screenLabel="Contact header" label={category.label} heading={category.heading} />
-        <WorkSection
-          items={workInCategory(category.slug)}
-          cellId="node-aa3728fe-a2dc-be9b-e22e-67d4afb70787-bf70276a"
-          footer={<WorkFilter />}
-        />
+        <WorkSection items={workInCategory(category.slug)} footer={<WorkFilter />} />
         <LiveSection />
       </main>
       <Careers />

@@ -21,8 +21,7 @@ export function RichTextSample() {
         <li>{sampleSentence}</li>
         <li>{sampleSentence}</li>
       </ul>
-      {/* The original list carries an empty `start` attribute (typed as a number here), kept for an identical DOM. */}
-      <ol start={"" as unknown as number} role="list">
+      <ol role="list">
         <li>{sampleSentence}</li>
         <li>{sampleSentence}</li>
         <li>{sampleSentence}</li>

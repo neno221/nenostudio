@@ -29,7 +29,6 @@ export default function HomePage() {
         <WorkSection
           featured
           items={work.filter((item) => item.featured)}
-          cellId="node-a39d3a74-2c53-c385-9101-d1a208cb6e96-4b18a35c"
           header={
             <SectionHeader
               meta={[
@@ -61,7 +60,7 @@ export default function HomePage() {
             </SectionHeader>
           }
           posts={journal.filter((post) => post.featured)}
-          index={{ posts: journal, contentId: "node-_1f45aa6b-be37-27cd-7759-2e731c13c1bc-4b18a35c" }}
+          indexPosts={journal}
         />
       </main>
       <Careers />
