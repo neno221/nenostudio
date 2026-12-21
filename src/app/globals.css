@@ -1,5 +1,5 @@
 /*
- * Vantra global stylesheet.
+ * Global stylesheet.
  *
  * Order (do not reorder - the cascade depends on it):
  *   1. reset / base element rules
@@ -19,7 +19,7 @@
  *   html.is-touch      touch-capable device
  *   html.motion-ready  motion layer initialised (pre-animation hidden states are lifted)
  *   .is-current        link pointing at the current page
- *   .slider-*, .is-active, .is-round, .bg-video-*, .form-done / .form-fail   widget states
+ *   .slider-*, .bg-video-*, .form-done / .form-fail   widget states
  */
 
 html {
@@ -352,6 +352,7 @@ button, [type="button"], [type="reset"] {
 
 /* Without scripting, the form handler redirects to the matching note's id. */
 .form-done:target, .form-fail:target {
+  scroll-margin-top: 40vh;
   display: block;
 }
 
@@ -467,46 +468,6 @@ textarea.form-control {
   position: relative;
 }
 
-.slider-nav {
-  z-index: 2;
-  text-align: center;
-  -webkit-tap-highlight-color: #0000;
-  tap-highlight-color: #0000;
-  height: 40px;
-  margin: auto;
-  padding-top: 10px;
-  position: absolute;
-  inset: auto 0 0;
-}
-
-.slider-nav.is-round > div {
-  border-radius: 100%;
-}
-
-.slider-dot {
-  cursor: pointer;
-  background-color: #fff6;
-  width: 1em;
-  height: 1em;
-  margin: 0 3px .5em;
-  transition: background-color .1s, color .1s;
-  display: inline-block;
-  position: relative;
-}
-
-.slider-dot.is-active {
-  background-color: #fff;
-}
-
-.slider-dot:focus {
-  outline: none;
-  box-shadow: 0 0 0 2px #fff;
-}
-
-.slider-dot:focus.is-active {
-  box-shadow: none;
-}
-
 .slider-arrow-left, .slider-arrow-right {
   cursor: pointer;
   color: #fff;
@@ -522,8 +483,9 @@ textarea.form-control {
   overflow: hidden;
 }
 
-.slider-arrow-left:focus, .slider-arrow-right:focus {
-  outline: 0;
+.slider-arrow-left:focus-visible, .slider-arrow-right:focus-visible {
+  outline-offset: -4px;
+  outline: 2px solid #3b79c3;
 }
 
 .slider-arrow-left {
@@ -545,10 +507,6 @@ textarea.form-control {
   padding: 0;
   position: absolute;
   overflow: hidden;
-}
-
-.slider-force-show {
-  display: block !important;
 }
 
 .prose:before, .prose:after {
@@ -2398,10 +2356,6 @@ blockquote {
 
 .services_slide {
   margin-right: var(--spaces-space-1x);
-}
-
-.testimonial_slider-nav {
-  display: none;
 }
 
 .services_slider-arrow_left {

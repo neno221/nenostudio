@@ -31,7 +31,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
   return (
     <>
       <InitialHidden route={`/work/${slug}`} />
-      <div className="main-wrapper">
+      <main className="main-wrapper">
         <CaseHero
           image={study.hero}
           caption={[categoryLabel(item.category), study.discipline, item.year].join(" · ")}
@@ -40,7 +40,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/work/[slug]"
         <CaseBrief brief={study.brief} />
         <CaseOutcome outcome={study.outcome} />
         <CaseQuote quote={study.quote} />
-      </div>
+      </main>
       <Careers />
     </>
   );

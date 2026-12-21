@@ -24,13 +24,8 @@ export const icons: Metadata["icons"] = {
   apple: [{ url: "/assets/images/image-75e6fc21.png", sizes: "180x180" }],
 };
 
-/** Share card for an image of `pages`, with its size. */
-function shareImage(src: string) {
-  // LinkedIn, X, Slack and iMessage do not show AVIF, so each share image has a JPEG twin.
-  const url = src.replace(/\.avif$/, ".jpg");
-  // All are 16:9 except the default card.
-  return { url, width: 1200, height: url.includes("meta-b631094b") ? 628 : 675 };
-}
+/** Share card for an image of `pages`. LinkedIn, X, Slack and iMessage do not show AVIF, so each one has a JPEG twin. */
+const shareImage = (src: string) => src.replace(/\.avif$/, ".jpg");
 
 /** Title, description, indexing, Open Graph and Twitter card for a route (`/`, `/work/fold`, ...). */
 export function pageMetadata(route: string): Metadata {

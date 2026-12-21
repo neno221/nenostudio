@@ -7,7 +7,7 @@ import { bracket } from "@/lib/text";
 /** Content of the 404 page, served both at `/404` and for unknown URLs. */
 export function NotFoundMain() {
   return (
-    <div className="main-wrapper">
+    <main className="main-wrapper">
       <section data-screen-label="404" className="section_error">
         <div className="hero_image">
           <img
@@ -46,6 +46,6 @@ export function NotFoundMain() {
           </div>
         </div>
       </section>
-    </div>
+    </main>
   );
 }
