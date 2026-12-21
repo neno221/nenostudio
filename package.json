@@ -1,8 +1,8 @@
 {
-  "name": "vantra-studio",
+  "name": "nenostudio",
   "version": "0.1.0",
   "private": true,
-  "description": "Vantra Studio: an independent design studio site, built with Next.js (App Router), React, GSAP and Lenis.",
+  "description": "The Neno Studio website, built with Next.js (App Router), React, GSAP and Lenis.",
   "engines": {
     "node": ">=22"
   },
