@@ -1,5 +1,5 @@
 import { createHash, timingSafeEqual } from "node:crypto";
-import { readBodyText, rejectOtherMethods } from "@/lib/http";
+import { readBodyText, seeOther } from "@/lib/http";
 
 /** The form posts one field of at most 256 characters. */
 const MAX_BODY_BYTES = 4 * 1024;
@@ -7,10 +7,6 @@ const MAX_BODY_BYTES = 4 * 1024;
 /** Hashing first gives both sides the same length, which `timingSafeEqual` requires. */
 function digest(value: string): Buffer {
   return createHash("sha256").update(value).digest();
-}
-
-function redirectTo(location: string): Response {
-  return new Response(null, { status: 303, headers: { Location: location } });
 }
 
 /** The `pass` field of a native form post, or `null` when the body is not a form, too large or unreadable. */
@@ -42,8 +38,5 @@ export async function POST(request: Request) {
   const submitted = await readSubmittedPassword(request);
 
   const accepted = !!expected && submitted !== null && timingSafeEqual(digest(submitted), digest(expected));
-  return redirectTo(accepted ? "/" : "/401?e=1");
+  return seeOther(accepted ? "/" : "/401?e=1");
 }
-
-/** The route accepts `POST` only. */
-export const { GET, HEAD, PUT, PATCH, DELETE, OPTIONS } = rejectOtherMethods("POST");
