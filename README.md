@@ -6,7 +6,7 @@ TypeScript), styled with one global stylesheet and animated with GSAP and Lenis.
 
 ## Requirements
 
-Node.js 20.9 or newer and npm.
+Node.js 22 or newer and npm.
 
 ## Getting started
 
