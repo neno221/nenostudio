@@ -4,8 +4,6 @@ export interface PageMeta {
   description: string;
   ogImage: string;
   twitterImage?: string;
-  /** Extra `<meta name content>` pairs. */
-  other?: Record<string, string>;
 }
 
 export interface LinkItem {
