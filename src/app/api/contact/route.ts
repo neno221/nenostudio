@@ -24,6 +24,8 @@ async function deliver(enquiry: Enquiry, webhookUrl: string): Promise<boolean> {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(enquiry),
+      // Following a 301 or 302 would drop the body and take the landing page's 200 for a delivery.
+      redirect: "manual",
       signal: AbortSignal.timeout(WEBHOOK_TIMEOUT_MS),
     });
     if (!response.ok) console.error(`[contact] enquiry not delivered: the webhook answered ${response.status}`);

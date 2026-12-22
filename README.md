@@ -32,7 +32,7 @@ See `.env.example`. The site builds and runs without them, but the enquiry form 
 | variable               | used by          | purpose |
 | ---------------------- | ---------------- | ------- |
 | `NEXT_PUBLIC_SITE_URL` | metadata (build) | Public origin, no trailing slash. Used for canonical URLs, the sitemap and social-image URLs. Read at **build** time; defaults to the production domain on Vercel. Without either there are no canonicals and the sitemap is empty. |
-| `CONTACT_WEBHOOK_URL`  | `/api/contact`   | Every valid enquiry is forwarded there as a JSON `POST`. Without it the form shows its **error message** in production. Slack and Discord webhooks do not accept this format; a form service or an automation (Zapier, Make, n8n) does. Enter the final `https` address, not one that redirects, and treat it as a secret. |
+| `CONTACT_WEBHOOK_URL`  | `/api/contact`   | Every valid enquiry is forwarded there as a JSON `POST`. Without it the form shows its **error message** in production. Slack and Discord webhooks do not accept this format; a form service or an automation (Zapier, Make, n8n) does. Enter the final `https` address: one that redirects counts as a failed delivery. Treat it as a secret. |
 | `SITE_PASSWORD`        | `/api/unlock`    | Password accepted on `/401`. While unset every attempt is rejected. |
 
 ## Routes
@@ -97,8 +97,8 @@ the needed widths. The matching ESLint rule is switched off in `eslint.config.mj
 `fetchPriority="high"`, every other image `loading="lazy"`.
 
 Files under `/assets` are cached by browsers for a week, so give new artwork a new file name instead of replacing a file.
-Social images (`public/assets/meta/*.jpg`) are JPEG twins of the `.avif` named in `pages.ts`, because several networks do not show
-AVIF: add both.
+`pages.ts` names social images with `.avif`, but the pages link to the `.jpg` of the same name in `public/assets/meta`, because several
+networks do not show AVIF. Only the JPEG has to exist, unless a page shows the image as well.
 
 ## Content and data
 
