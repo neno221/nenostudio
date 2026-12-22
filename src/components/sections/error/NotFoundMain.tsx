@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/Button";
 import { Heading } from "@/components/ui/Heading";
+import { HeroImage } from "@/components/ui/HeroImage";
 import { Label } from "@/components/ui/Label";
 import { Lines } from "@/components/ui/Lines";
 import { bracket } from "@/lib/text";
@@ -7,16 +8,13 @@ import { bracket } from "@/lib/text";
 /** Content of the 404 page, served both at `/404` and for unknown URLs. */
 export function NotFoundMain() {
   return (
-    <div className="main-wrapper">
+    <main className="main-wrapper">
       <section data-screen-label="404" className="section_error">
         <div className="hero_image">
-          <img
+          <HeroImage
             src="/assets/images/image-dba0d124.avif"
-            loading="lazy"
             sizes="(max-width: 2048px) 100vw, 2048px"
             srcSet="/assets/images/image-d836b337.avif 500w, /assets/images/image-c4da68b1.avif 800w, /assets/images/image-c2eef53d.avif 1080w, /assets/images/image-6836cef0.avif 1600w, /assets/images/image-7e32c904.avif 2000w, /assets/images/image-dba0d124.avif 2048w"
-            alt=""
-            className="image-cover"
           />
           <div className="hero_scrim is-home" />
         </div>
@@ -46,6 +44,6 @@ export function NotFoundMain() {
           </div>
         </div>
       </section>
-    </div>
+    </main>
   );
 }

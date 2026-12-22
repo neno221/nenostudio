@@ -20,7 +20,7 @@ export function Heading({ as: Tag = "h2", size, light, center, inverse, semibold
       data-fade-action="heading"
       className={cx(
         "heading",
-        light && "v-45f8c2ad",
+        light && "is-light",
         size && `heading-style-${size}`,
         center && "is-center",
         inverse && "is-inverse",

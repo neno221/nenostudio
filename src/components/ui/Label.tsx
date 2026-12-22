@@ -10,7 +10,7 @@ interface LabelProps {
 /** Uppercase mono caption. */
 export function Label({ variant, children }: LabelProps) {
   return (
-    <div className={cx("label-mono", variant === "small" && "v-e74df528", variant === "light" && "v-daa7ce05")}>
+    <div className={cx("label-mono", variant === "small" && "is-small", variant === "light" && "is-light")}>
       {children}
     </div>
   );

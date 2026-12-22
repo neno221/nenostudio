@@ -17,7 +17,7 @@ interface BackgroundVideoProps {
 
 /**
  * Muted looping video that fills its frame, with the poster as fallback background.
- * After mount the play/pause control is wired to the video (see `video-runtime.ts`).
+ * After mount `initBackgroundVideo` wires the play/pause control and, once the page has loaded, fetches the first frame.
  */
 export function BackgroundVideo({ id, poster, sources, className, children }: BackgroundVideoProps) {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -28,21 +28,14 @@ export function BackgroundVideo({ id, poster, sources, className, children }: Ba
   }, []);
 
   return (
-    <div
-      ref={rootRef}
-      data-poster-url={poster}
-      data-video-urls={sources.join(",")}
-      data-autoplay="false"
-      data-loop="true"
-      className={cx(className, "bg-video bg-video-atom")}
-    >
+    <div ref={rootRef} className={cx(className, "bg-video bg-video-atom")}>
       <video
         id={id}
         loop
         style={{ backgroundImage: `url("${poster}")` }}
         muted
         playsInline
-        data-object-fit="cover"
+        preload="none"
       >
         {sources.map((src) => (
           <source key={src} src={src} />

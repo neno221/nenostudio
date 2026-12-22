@@ -1,28 +1,15 @@
+/** Upper limit for the wait, so a stalled font request can never keep the page in its pre-animation hidden state. */
+const START_TIMEOUT_MS = 3000;
+
 /**
- * Resolves when the page is ready for the motion layer to measure it.
- *
- * - Hard load (`soft = false`): the window `load` event (immediately if it already fired), like a plain document.
- *   Un-hiding earlier would show a layout that jumps once images decode and scroll positions are computed.
- * - Soft navigation (`soft = true`): there is no `load` event, so wait for the fonts and for every eager image that is
- *   not complete yet (lazy images are excluded, exactly like `load`), capped by `SOFT_TIMEOUT_MS` so a stalled request
- *   can never leave the page in its pre-animation hidden state.
+ * Resolves when the page's text can be measured and split into lines: once its fonts have loaded, or after
+ * `START_TIMEOUT_MS`. Images and video are not waited for, because titles are hidden until then; the runner measures
+ * the scroll positions again whenever the height of the page changes.
  *
  * Browser-only.
  */
-const SOFT_TIMEOUT_MS = 3000;
-
-export function whenLoaded(soft: boolean): Promise<void> {
-  if (!soft) {
-    return new Promise((resolve) => {
-      if (document.readyState === "complete") resolve();
-      else window.addEventListener("load", () => resolve(), { once: true });
-    });
-  }
-  const pending: Promise<unknown>[] = [document.fonts.ready];
-  for (const img of document.images) {
-    if (img.loading === "lazy" || img.complete) continue;
-    pending.push(img.decode().catch(() => undefined));
-  }
-  const timeout = new Promise<void>((resolve) => window.setTimeout(resolve, SOFT_TIMEOUT_MS));
-  return Promise.race([Promise.all(pending).then(() => undefined), timeout]);
+export function whenReady(): Promise<void> {
+  void document.body.offsetHeight; // lays the page out, which starts the font requests `fonts.ready` has to wait for
+  const timeout = new Promise<void>((resolve) => window.setTimeout(resolve, START_TIMEOUT_MS));
+  return Promise.race([document.fonts.ready.then(() => undefined), timeout]);
 }

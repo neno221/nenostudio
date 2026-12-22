@@ -2,7 +2,7 @@ import localFont from "next/font/local";
 
 /*
  * Self-hosted: the two woff2 files in ./font-files are the exact builds the design was made with (OFL, see
- * font-files/LICENSE.txt), so the build needs no network and glyph rasterisation is identical to the original.
+ * font-files/LICENSE.txt), so the build needs no network and text renders the same everywhere.
  * Both are variable fonts holding the `latin` subset; every character of the site's copy lies inside it. Anything
  * outside (for example Greek typed into the enquiry form) falls back to the size-adjusted system sans-serif.
  */

@@ -6,10 +6,10 @@
  *    element present): the click is cancelled, the hash is pushed to the history (once) and the page is scrolled with a
  *    custom eased animation to the target minus the height of the fixed header; the target then receives focus.
  *    Hash links to other pages are left to the browser / router.
- * 3. Links to the page being viewed (same path and query, no hash): a full document load, like the original site, where
- *    such a click reloads the page (back to the top, every animation replays). The router would treat it as a no-op.
+ * 3. Links to the page being viewed (same path and query, no hash): a full document load (back to the top, every animation
+ *    replays). The router would treat it as a no-op.
  *
- * Scroll animation (identical to the site's original behaviour):
+ * Scroll animation:
  *   duration  = (472.143 * ln(|end - start| + 125) - 2000) * k   ms   (0 when the user prefers reduced motion)
  *               k = 1, or the last numeric `data-scroll-time` found on <body> / the target
  *   position  = start + (end - start) * easeInOutCubic(elapsed / duration), written with `window.scroll` every frame
@@ -21,6 +21,8 @@
 const HASH = /^#[a-zA-Z0-9][\w:.-]*$/;
 const FOCUS_CLASS = "anchor-focus";
 const HEADER_SELECTOR = "header, body > .header";
+
+export const prefersReducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 const easeInOutCubic = (c: number) => (c < 0.5 ? 4 * c * c * c : (c - 1) * (2 * c - 2) * (2 * c - 2) + 1);
 
@@ -43,7 +45,7 @@ function targetTop(target: HTMLElement): number {
 }
 
 function scrollDuration(target: HTMLElement, from: number, to: number): number {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return 0;
+  if (prefersReducedMotion()) return 0;
   let k = 1;
   for (const el of [document.body, target]) {
     const n = parseFloat(el.getAttribute("data-scroll-time") ?? "");

@@ -15,14 +15,13 @@ export interface GsapKit {
   SplitText: typeof SplitText;
 }
 
-let kit: GsapKit | null = null;
+const kit: GsapKit = { gsap, ScrollTrigger, SplitText };
 
-/** Registers the plugins (once) and returns the kit. Browser-only. */
-export function loadGsap(): Promise<GsapKit> {
-  if (typeof window === "undefined") return Promise.reject(new Error("loadGsap() is browser-only"));
-  if (!kit) {
-    gsap.registerPlugin(ScrollTrigger, SplitText);
-    kit = { gsap, ScrollTrigger, SplitText };
-  }
-  return Promise.resolve(kit);
+/** Registers the plugins (GSAP ignores repeated calls) and returns the kit. Browser-only. */
+export function loadGsap(): GsapKit {
+  gsap.registerPlugin(ScrollTrigger, SplitText);
+  // Without `load`: that refresh jumps to the top and back, and in the middle of a reveal the browser's scroll anchoring then
+  // lands a few pixels off. The runner measures again by itself when the height of the page changes.
+  ScrollTrigger.config({ autoRefreshEvents: "visibilitychange,resize" });
+  return kit;
 }

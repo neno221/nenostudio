@@ -1,4 +1,5 @@
 import { Heading } from "@/components/ui/Heading";
+import { HeroImage } from "@/components/ui/HeroImage";
 import { Label } from "@/components/ui/Label";
 import { Lines } from "@/components/ui/Lines";
 import { NavLink } from "@/components/ui/NavLink";
@@ -8,13 +9,10 @@ export function Hero() {
   return (
     <section data-surface="dark" data-screen-label="Hero" className="section_hero">
       <div className="hero_image">
-        <img
+        <HeroImage
           src="/assets/images/image-ebd78e7f.avif"
-          loading="lazy"
           sizes="(max-width: 2048px) 100vw, 2048px"
           srcSet="/assets/images/image-2988c3d4.avif 500w, /assets/images/image-07b8bd0d.avif 800w, /assets/images/image-32f54937.avif 1080w, /assets/images/image-f2656cfb.avif 1600w, /assets/images/image-ebd78e7f.avif 2048w"
-          alt=""
-          className="image-cover"
         />
       </div>
       <div className="hero_content">

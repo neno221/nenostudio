@@ -32,7 +32,6 @@ export default function JournalPage() {
             </div>
           }
           posts={journal.filter((post) => !post.featured)}
-          contentId="node-d329d3c4-fa88-a73f-69e7-671d614fee5a-8d7ec54e"
           footer={<JournalFilter />}
         />
       </main>

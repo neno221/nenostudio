@@ -5,9 +5,13 @@ interface ResponsiveImageProps {
   className: string;
 }
 
+/** The `srcset` attribute of an image with width descriptors. */
+export const toSrcSet = (candidates: ResponsiveImageData["srcSet"]) =>
+  candidates.map(({ url, width }) => `${url} ${width}w`).join(", ");
+
 /** Full-width lazy image with a width-descriptor `srcset`. */
 export function ResponsiveImage({ image, className }: ResponsiveImageProps) {
-  const srcSet = image.srcSet.map(({ url, width }) => `${url} ${width}w`).join(", ");
-
-  return <img src={image.src} loading="lazy" sizes="100vw" srcSet={srcSet} alt="" className={className} />;
+  return (
+    <img src={image.src} loading="lazy" sizes="100vw" srcSet={toSrcSet(image.srcSet)} alt="" className={className} />
+  );
 }

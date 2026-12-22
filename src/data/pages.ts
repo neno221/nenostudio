@@ -62,7 +62,6 @@ export const pages: Record<string, PageMeta> = {
     title: "Change Log - Vantra Studio",
     description: "Version history and release notes for the Vantra template. Track every update, fix and addition since the first release.",
     ogImage: "/assets/meta/meta-b631094b.avif",
-    other: { "“robots”": "“noindex”" },
   },
   "/contact-us": {
     title: "Contact - Vantra Studio",
@@ -127,7 +126,6 @@ export const pages: Record<string, PageMeta> = {
     description: "All graphical assets in this template are licensed for personal and commercial use. Check licenses for images, fonts, icons, and template usage.",
     ogImage: "/assets/meta/meta-b631094b.avif",
     twitterImage: "/assets/meta/meta-b631094b.avif",
-    other: { "“robots”": "“noindex”" },
   },
   "/style-guide": {
     title: "Style Guide - Vantra Studio",

@@ -1,70 +1,55 @@
 /**
  * Behaviour of the background video (`BackgroundVideo` + `VideoControl`), attached after mount.
  *
- * The control shows one of two icon spans. "State A" hides the first span and shows the second, "state B" the
- * opposite. Rules, as on the original site:
- * - after mount the video is paused (autoplay is off), so the control is put into state A;
- * - a click on the control starts playback (state B) or pauses (state A); if the browser refuses to play the control
- *   falls back to state A;
- * - `prefers-reduced-motion: reduce` pauses the video and selects state A; when it stops matching, the controls
- *   go to state B and the video only resumes if it has the `autoplay` attribute.
+ * A click on the control plays or pauses the video. The icon follows the video's own `play` and `pause` events, so it is
+ * right whoever stopped the video. When the visitor turns on `prefers-reduced-motion`, a playing video is paused.
  */
-
-const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
-
-function showState(control: HTMLElement, state: "A" | "B"): void {
-  Array.from(control.children).forEach((child, index) => {
-    if (child instanceof HTMLElement && child.tagName === "SPAN") child.hidden = state === "A" ? index === 0 : index === 1;
-  });
-}
-
 export function initBackgroundVideo(root: HTMLElement): () => void {
   const video = root.querySelector<HTMLVideoElement>("video");
-  const controls = Array.from(root.querySelectorAll<HTMLElement>(".bg-video-control"));
-  if (!video) return () => {};
+  const control = root.querySelector<HTMLElement>(".bg-video-control");
+  const pauseIcon = control?.querySelector<HTMLElement>("[data-icon='pause']");
+  const playIcon = control?.querySelector<HTMLElement>("[data-icon='play']");
+  if (!video || !control || !pauseIcon || !playIcon) return () => {};
 
-  const cleanups: Array<() => void> = [];
-  const initialHidden = controls.map((control) => Array.from(control.children).map((child) => (child as HTMLElement).hidden));
+  const listeners = new AbortController();
+  const { signal } = listeners;
 
-  const apply = (allowMotion: boolean) => {
-    if (allowMotion && video.autoplay) void video.play().catch(() => undefined);
-    else video.pause();
-    for (const control of controls) showState(control, allowMotion ? "B" : "A");
+  const showIcon = () => {
+    pauseIcon.hidden = video.paused;
+    playIcon.hidden = !video.paused;
   };
+  showIcon();
+  video.addEventListener("play", showIcon, { signal });
+  video.addEventListener("pause", showIcon, { signal });
 
-  const motionQuery = window.matchMedia(REDUCED_MOTION);
-  const onMotionChange = (event: MediaQueryListEvent) => apply(!event.matches);
-  motionQuery.addEventListener("change", onMotionChange);
-  cleanups.push(() => motionQuery.removeEventListener("change", onMotionChange));
-  if (motionQuery.matches) apply(false);
+  control.addEventListener(
+    "click",
+    () => {
+      // A video that cannot start still counts as playing until it is paused.
+      if (video.paused) video.play().catch(() => video.pause());
+      else video.pause();
+    },
+    { signal },
+  );
 
-  if (!video.autoplay) for (const control of controls) showState(control, "A");
+  window.matchMedia("(prefers-reduced-motion: reduce)").addEventListener(
+    "change",
+    (event) => {
+      if (event.matches) video.pause();
+    },
+    { signal },
+  );
 
-  for (const control of controls) {
-    const onClick = () => {
-      const target = control.getAttribute("aria-controls");
-      const controlled = target ? root.querySelector<HTMLVideoElement>(`video[id="${CSS.escape(target)}"]`) : null;
-      if (!controlled) return;
-      if (controlled.paused) {
-        const started = controlled.play();
-        showState(control, "B");
-        started.catch(() => showState(control, "A"));
-      } else {
-        controlled.pause();
-        showState(control, "A");
-      }
-    };
-    control.addEventListener("click", onClick);
-    cleanups.push(() => control.removeEventListener("click", onClick));
-  }
+  // The markup says `preload="none"` so that the video does not hold back the page's `load` event. Its first frame, which
+  // differs slightly from the poster, is fetched after that.
+  const loadFirstFrame = () => {
+    video.preload = "metadata";
+  };
+  if (document.readyState === "complete") loadFirstFrame();
+  else window.addEventListener("load", loadFirstFrame, { signal });
 
   return () => {
-    cleanups.forEach((fn) => fn());
+    listeners.abort();
     video.pause();
-    controls.forEach((control, i) =>
-      Array.from(control.children).forEach((child, j) => {
-        (child as HTMLElement).hidden = initialHidden[i][j];
-      }),
-    );
   };
 }

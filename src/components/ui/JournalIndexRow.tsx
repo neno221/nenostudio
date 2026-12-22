@@ -3,18 +3,12 @@ import type { JournalPost } from "@/data/types";
 import { ExternalLinkIcon } from "./icons";
 import { NavLink } from "./NavLink";
 
-interface JournalIndexRowProps {
-  post: JournalPost;
-  /** Element id of the content column (grid placement hook). */
-  contentId: string;
-}
-
 /** One line of the journal index: category and title, with thumbnail and date. */
-export function JournalIndexRow({ post, contentId }: JournalIndexRowProps) {
+export function JournalIndexRow({ post }: { post: JournalPost }) {
   return (
     <div role="listitem" className="cms-item">
       <NavLink href={`/journal/${post.slug}`} className="journal-index_row u-inline-block">
-        <div id={contentId} className="journal-index_content">
+        <div className="journal-index_content">
           <div className="journal-index_label">
             <div className="label-mono">{journalCategoryLabel(post.category)}</div>
           </div>

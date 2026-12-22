@@ -41,19 +41,17 @@ export function hasContentType(request: Request, mediaType: string): boolean {
 }
 
 /**
- * Handlers for every method a route does not implement: `405` with an `Allow` header naming `method`, and an `OPTIONS`
- * answer that names the same (Next.js would otherwise list the 405 handlers' methods as allowed).
- * Usage: `export const { GET, HEAD, PUT, PATCH, DELETE, OPTIONS } = rejectOtherMethods("POST");`
+ * `true` when a browser says the request comes from a page of this site. A missing or opaque (`null`) origin does not
+ * count. A proxy may have moved the public host to `X-Forwarded-Host`; a form on another site can set neither header.
  */
-export function rejectOtherMethods(method: string) {
-  const allow = `${method}, OPTIONS`;
-  const notAllowed = () => new Response(null, { status: 405, headers: { Allow: allow } });
-  return {
-    GET: notAllowed,
-    HEAD: notAllowed,
-    PUT: notAllowed,
-    PATCH: notAllowed,
-    DELETE: notAllowed,
-    OPTIONS: () => new Response(null, { status: 204, headers: { Allow: allow } }),
-  };
+export function isSameOrigin(request: Request): boolean {
+  const origin = request.headers.get("origin") ?? "";
+  if (!URL.canParse(origin)) return false;
+  const { host } = new URL(origin);
+  return host === request.headers.get("host") || host === request.headers.get("x-forwarded-host");
+}
+
+/** A `303` to a path of this site, for the browser to load with `GET` after a native form post. */
+export function seeOther(path: string): Response {
+  return new Response(null, { status: 303, headers: { Location: path } });
 }

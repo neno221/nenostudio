@@ -64,7 +64,7 @@ function ScoreSlide() {
 function QuoteSlide({ testimonial }: { testimonial: Testimonial }) {
   return (
     <div className="testimonial_slide slider-slide">
-      <div className={cx("testimonial_card", testimonial.alternate && "v-36aad506")}>
+      <div className={cx("testimonial_card", testimonial.alternate && "is-alternate")}>
         <div className="testimonial_person">
           <img loading="lazy" src={testimonial.avatar} alt="" className="testimonial_avatar" />
           <div className="testimonial_person-meta">

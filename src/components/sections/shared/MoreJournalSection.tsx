@@ -8,12 +8,12 @@ interface MoreJournalSectionProps {
   header?: ReactNode;
   /** Large cards. */
   posts: JournalPost[];
-  /** Adds the index list beside the cards; `contentId` is the element id of each row's content column. */
-  index?: { posts: JournalPost[]; contentId: string };
+  /** Adds the index list beside the cards. */
+  indexPosts?: JournalPost[];
 }
 
 /** Featured journal cards, optionally with the compact index next to them. */
-export function MoreJournalSection({ header, posts, index }: MoreJournalSectionProps) {
+export function MoreJournalSection({ header, posts, indexPosts }: MoreJournalSectionProps) {
   return (
     <section id="journal" data-screen-label="Journal" className="section_more-journal">
       <div className="padding-global padding-section">
@@ -30,12 +30,12 @@ export function MoreJournalSection({ header, posts, index }: MoreJournalSectionP
                   ))}
                 </div>
               </div>
-              {index && (
+              {indexPosts && (
                 <div className="journal_split">
                   <div className="cms-list">
                     <div role="list" className="journal-index_list cms-items">
-                      {index.posts.map((post) => (
-                        <JournalIndexRow key={post.slug} post={post} contentId={index.contentId} />
+                      {indexPosts.map((post) => (
+                        <JournalIndexRow key={post.slug} post={post} />
                       ))}
                     </div>
                   </div>

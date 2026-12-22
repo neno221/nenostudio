@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
 import { pages } from "@/data/pages";
 
-/**
- * Public origin that turns the relative image paths of the metadata into absolute URLs: `NEXT_PUBLIC_SITE_URL`, else the
- * production domain Vercel provides at build time, else localhost.
- */
-export const siteUrl =
+/** `NEXT_PUBLIC_SITE_URL`, else the production domain Vercel provides at build time. Unset on other hosts and locally. */
+export const publicOrigin =
   process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000");
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : undefined);
+
+/** Base that turns the relative image paths of the metadata into absolute URLs. */
+export const siteUrl = publicOrigin || "http://localhost:3000";
+
+/** Routes kept out of search results. They stay crawlable, so that crawlers can read their `noindex`. */
+export const unlisted: ReadonlySet<string> = new Set(["/401", "/404", "/changelog", "/licenses", "/style-guide"]);
 
 /** Icons shared by every page; the light and dark 32px variants follow the colour scheme. */
 export const icons: Metadata["icons"] = {
@@ -21,7 +24,10 @@ export const icons: Metadata["icons"] = {
   apple: [{ url: "/assets/images/image-75e6fc21.png", sizes: "180x180" }],
 };
 
-/** Title, description, Open Graph and Twitter card for a route (`/`, `/work/fold`, ...). */
+/** Share card for an image of `pages`. LinkedIn, X, Slack and iMessage do not show AVIF, so each one has a JPEG twin. */
+const shareImage = (src: string) => src.replace(/\.avif$/, ".jpg");
+
+/** Title, description, indexing, Open Graph and Twitter card for a route (`/`, `/work/fold`, ...). */
 export function pageMetadata(route: string): Metadata {
   const page = pages[route];
   if (!page) throw new Error(`No metadata for route ${route}`);
@@ -29,19 +35,21 @@ export function pageMetadata(route: string): Metadata {
   return {
     title: page.title,
     description: page.description,
+    // A canonical URL on the localhost fallback would be worse than none.
+    ...(unlisted.has(route)
+      ? { robots: { index: false, follow: true } }
+      : publicOrigin && { alternates: { canonical: route } }),
     openGraph: {
       title: page.title,
       description: page.description,
-      images: [page.ogImage],
+      images: [shareImage(page.ogImage)],
       type: "website",
     },
     twitter: {
       card: "summary_large_image",
       title: page.title,
       description: page.description,
-      // An empty list stops Next from copying the Open Graph image into twitter:image.
-      images: page.twitterImage ? [page.twitterImage] : [],
+      images: [shareImage(page.twitterImage ?? page.ogImage)],
     },
-    other: page.other,
   };
 }
